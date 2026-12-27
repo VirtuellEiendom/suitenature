@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: suitenature
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /helse
+    domains:
+      - suitenature.no
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: AI_MODELL
+        value: claude-opus-5-6
+      - key: MAKS_DOLLAR_PER_DAG
+        value: "5"
+      - key: MAKS_SOK_PER_TIME
+        value: "5"

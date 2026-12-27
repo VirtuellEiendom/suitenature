@@ -9,7 +9,7 @@ const tall = (navn, standard) => (Number(process.env[navn]) > 0 ? Number(process
 const MAKS_DOLLAR_PER_DAG = tall('MAKS_DOLLAR_PER_DAG', 5);
 const MAKS_SOK_PER_TIME = tall('MAKS_SOK_PER_TIME', 5); // per besøkende
 const MAKS_SAMTIDIG = 3;
-const RESERVE = 0.5; // dollar som holdes av til hvert søk som pågår
+const RESERVE = 0.8; // dollar som holdes av til hvert søk som pågår
 
 const har = { nokkel: () => Boolean(process.env.ANTHROPIC_API_KEY) };
 const dag = { dato: '', dollar: 0 };

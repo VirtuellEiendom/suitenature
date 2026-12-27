@@ -2,7 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { prompt } from './prompt.js';
 
 export const MODELL = process.env.AI_MODELL || 'claude-opus-5-6';
-const SOK_PER_FORSLAG = 8;
+const SOK_PER_SPORRING = 12;
 
 // Dollar per million tokens (inn, ut) og per nettsøk. Kilde: platform.claude.com/docs/en/about-claude/pricing
 const PRIS = { 'claude-opus-5-6': [4, 20], 'claude-sonnet-5-6': [2, 10] };
@@ -40,7 +40,7 @@ export async function lagForslag(q, { signal, brukt }) {
         max_tokens: 32000,
         thinking: { type: 'adaptive' },
         output_config: { effort: 'medium' },
-        tools: [{ type: 'web_search_20260318', name: 'web_search', max_uses: SOK_PER_FORSLAG }],
+        tools: [{ type: 'web_search_20260318', name: 'web_search', max_uses: SOK_PER_SPORRING }],
         betas: ['server-side-fallback-2026-07-01'],
         fallbacks: 'default',
         messages,

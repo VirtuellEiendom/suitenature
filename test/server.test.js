@@ -4,6 +4,7 @@ import http from 'node:http';
 
 // Liksom-API: første svar er pauset, andre er ferdig.
 const mottatt = [];
+const SVAR = '{"forslag":[{"linjer":[]}]}';
 const sse = (res, hendelser) => {
   res.writeHead(200, { 'Content-Type': 'text/event-stream' });
   for (const h of hendelser) res.write(`event: ${h.type}\ndata: ${JSON.stringify(h)}\n\n`);
@@ -27,7 +28,7 @@ const api = http.createServer((req, res) => {
     if (j.messages.length === 1) {
       return sse(res, svar([{ type: 'web_search_tool_result', tool_use_id: 's', content: [{ type: 'web_search_result', url: 'https://ut.no/hytte/1', title: 'Hytte', encrypted_content: 'x', page_age: null }] }], 'pause_turn'));
     }
-    sse(res, svar([{ type: 'text', text: '{"forslag":[]}' }], 'end_turn'));
+    sse(res, svar([{ type: 'text', text: SVAR }], 'end_turn'));
   });
 });
 await new Promise((ok) => api.listen(0, ok));
@@ -55,13 +56,24 @@ test('ugyldige ønsker avvises', async () => {
 test('søket fortsetter etter pause og gir svar med kilder', async () => {
   process.env.ANTHROPIC_API_KEY = 'test';
   const r = await send(onsker);
-  assert.deepEqual(r.linjer.at(-1), { text: '{"forslag":[]}', sources: [{ url: 'https://ut.no/hytte/1', title: 'Hytte' }] });
+  assert.deepEqual(r.linjer.at(-1), { text: SVAR, sources: [{ url: 'https://ut.no/hytte/1', title: 'Hytte' }] });
   assert.equal(mottatt.length, 2);
+  assert.equal(r.linjer.filter((x) => x.bit).map((x) => x.bit).join(''), SVAR);
   assert.match(mottatt[0].messages[0].content, /"antall":6/);
   assert.equal(mottatt[1].messages[1].role, 'assistant');
 });
+test('samme søk en gang til bruker det lagrede svaret', async () => {
+  const for_ = mottatt.length;
+  assert.equal((await send(onsker)).linjer.at(-1).text, SVAR);
+  assert.equal(mottatt.length, for_);
+});
+test('klikk telles uten å godta tull', async () => {
+  const klikk = (vert) => fetch('http://localhost:3199/api/klikk', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ vert }) });
+  assert.equal((await klikk('www.dnt.no')).status, 204);
+  assert.equal((await klikk('<script>')).status, 204);
+});
 test('dagsgrensen stopper nye søk', async () => {
   // Hvert søk koster ca. $0,88 i liksom-API-et, så grensen på $2 nås etter to.
-  assert.equal((await send(onsker)).status, 200);
-  assert.deepEqual((await send(onsker)).linjer, [{ feil: 'dagsgrense' }]);
+  assert.equal((await send({ ...onsker, netter: 2 })).status, 200);
+  assert.deepEqual((await send({ ...onsker, netter: 3 })).linjer, [{ feil: 'dagsgrense' }]);
 });

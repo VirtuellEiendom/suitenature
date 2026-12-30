@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html lang="nb"><head><meta charset="utf-8">
-<title>Suitenature naturhelger</title>
-<meta name="description" content="Naturhelger for kjærestepar og vennegjenger. Se hytter, turer, kart med reisevei og pris per person.">
+<title>Naturhelger i Norge med hytte, tur og pris | Suitenature</title>
+<meta name="description" content="Finn en naturhelg i Norge. Velg dato, følge og aktivitet, og få forslag til hytte, tur og reisevei med pris per person.">
+<link rel="canonical" href="https://suitenature.no/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:title" content="Suitenature. Naturen er suiten din">
+<meta property="og:description" content="Forslag til naturhelger med hytte, tur, reisevei og pris per person.">
+<meta property="og:url" content="https://suitenature.no/">
+<meta property="og:image" content="https://suitenature.no/deling.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="font/font.css">
@@ -64,9 +72,13 @@ fieldset{border:0;margin:0;padding:0}.chips{display:flex;flex-wrap:wrap;gap:8px}
 .vent{aspect-ratio:1/1.05;background:var(--off);animation:puls 1s infinite alternate}.vent:nth-child(even){animation-delay:.3s}@keyframes puls{from{opacity:.55}to{opacity:.22}}
 .oversikt{position:sticky;top:84px}#okart{height:clamp(380px,calc(100vh - 290px),560px)}.oversikt .st{margin-top:8px}
 .onr{position:relative;cursor:pointer}.onr i{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#1d2a22;color:#fff;border:2px solid #fff;font:600 13px/22px "Figtree Variable",sans-serif;text-align:center}.onr.på i{background:var(--red);transform:scale(1.25)}
+.kort{position:relative}.hjerte{position:absolute;right:4px;top:4px;width:44px;height:44px;min-height:0;padding:0;background:none;display:grid;place-items:center}.hjerte svg,.hand svg{width:26px;height:26px;fill:#1d2a2299;stroke:#fff;stroke-width:1.8}.hjerte[aria-pressed=true] svg,.hand [aria-pressed=true] svg{fill:var(--red)}.hand{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.hand button{display:inline-flex;gap:8px;align-items:center;min-height:46px;padding:8px 18px;font-size:16px}.hand svg{width:21px;height:21px;fill:none;stroke:currentColor}.hand .st{flex:1 1 100%}
+.sorter{display:flex;gap:9px;align-items:center;margin:0;font-weight:500}.sorter select{width:auto;height:44px;padding:0 10px;font-size:15.5px}
+.ide{background:#f8f9f4e0;color:#1d2a22;box-shadow:none;font-size:15.5px;min-height:44px;padding:8px 16px}.linje .dl{margin:0 0 0 8px;color:light-dark(#1d2a22,#eef2ea)}
+nav #lagret{background:none;color:inherit;font:500 16.5px "Figtree Variable",sans-serif;padding:10px 4px;min-height:44px}nav #lagret:hover{text-decoration:underline;filter:none}nav #lagret[hidden]{display:none}
 /* hele forslaget */
 #tur{width:min(1140px,96vw);height:min(900px,94vh)}#turinn{overflow:auto;overscroll-behavior:contain;padding:0 24px 24px;flex:1}#tur .trip{margin-top:4px}#tur figure img{height:220px}#tur .kart:not(#okart){height:270px}
-.th{display:flex;gap:8px;align-items:center;padding:12px 14px 12px 24px}.th p{margin-right:auto;color:var(--soft)}.th button{padding:8px 18px;min-height:44px;font-size:16px}
+.th{display:flex;gap:8px;align-items:center;padding:12px 14px 12px 24px}.th [hidden]{display:none}.th p{margin-right:auto;color:var(--soft)}.th button{padding:8px 18px;min-height:44px;font-size:16px}
 .trip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:clamp(36px,4vw,60px);scroll-margin-top:92px}#mine .trip+.trip{margin-top:clamp(60px,8vw,120px)}
 .v{display:flex;flex-direction:column;gap:14px}.h{padding:8px 0 0 clamp(0px,3.4vw,52px)}
 figure{margin:0;position:relative}figure img{display:block;width:100%;height:clamp(240px,28vw,390px);object-fit:cover;border-radius:var(--r)}figcaption{position:absolute;right:12px;bottom:12px;background:#141a16cc;color:#fff;font-size:13px;padding:3px 12px;border-radius:14px}figcaption a{color:#fff;text-decoration-thickness:1px;text-decoration-color:currentColor}
@@ -108,13 +120,13 @@ footer{position:relative;color:#eef2ea;padding:clamp(150px,15vw,220px) var(--g) 
 @media(max-width:1080px){form{grid-template-columns:repeat(6,minmax(0,1fr))}.sp{grid-column:span 2}.sp:nth-child(4),.sp:nth-child(5){grid-column:span 2}#lag{grid-column:span 2;margin:4px;min-height:54px}.sp .panel{left:0!important;right:auto!important}.flate{grid-template-columns:minmax(0,1fr)}.oversikt{position:static}#okart{height:340px}}
 @media(max-width:860px){.faq,.trip,.dg,.trinn{grid-template-columns:minmax(0,1fr)}.lett ul{grid-template-columns:1fr 1fr}.trip{display:flex;flex-direction:column}.trip .v{display:contents}.trip figure{order:1}.h{order:2;padding:4px 0 0}.kk{order:3}.del{order:4}
 #dag.over #slør{display:block}#dag.over #msg:not(:empty){position:fixed;z-index:9;top:16px;left:14px;right:14px}.panel{position:fixed!important;inset:auto 0 0!important;width:auto!important;max-height:82vh;max-height:82svh;border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}.ferdig{width:100%}}
-@media(max-width:560px){:root{--r:20px}nav a:not(.btn){display:none}h1{font-size:40px}.topp{padding-top:86px}.topp .led{font-size:16px;margin:8px 0 16px}#dag{min-height:640px}
+@media(max-width:560px){.linje .dl{flex:1 1 100%;margin:0}.ide{padding:8px 13px;font-size:15px}:root{--r:20px}nav a:not(.btn){display:none}h1{font-size:40px}.topp{padding-top:86px}.topp .led{font-size:16px;margin:8px 0 16px}#dag{min-height:640px}
 form{grid-template-columns:1fr 1fr;padding:6px}.sp,.sp:nth-child(4),.sp:nth-child(5){grid-column:auto}.sp:first-child{grid-column:1/-1}#lag{grid-column:1/-1;margin:4px}.svar{padding:7px 12px;min-height:54px}.sp+.sp{border-top:1px solid var(--line)}
 .seks{grid-template-columns:1fr 1fr;gap:18px 12px}.flis strong{font-size:15.5px}.mg{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr) auto}.rows .t{grid-column:1/-1}.fk span{flex:1 1 44%}.ut{grid-template-columns:1fr 1fr;gap:8px 10px}.ut .dl{display:none}.ut .un{grid-column:1/-1;font-weight:600;margin-top:8px}
 #tur{width:100vw;height:100vh;height:100svh;border-radius:0}#turinn{padding:0 14px 20px}.th{padding:8px 8px 8px 16px}.th button{padding:8px 13px}.lett ul{grid-template-columns:minmax(0,1fr)}.pack{columns:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<nav aria-label="Hovedmeny"><div class="in"><b>suitenature</b><a href="#slik">Slik virker det</a><a href="#lett">Lett på sporet</a><a href="#vite">Greit å vite</a><a class="btn" href="#dag">Søk</a></div></nav>
+<nav aria-label="Hovedmeny"><div class="in"><b>suitenature</b><a href="#slik">Slik virker det</a><a href="#lett">Lett på sporet</a><a href="#vite">Greit å vite</a><button type="button" id="lagret" hidden></button><a class="btn" href="#dag">Søk</a></div></nav>
 <header id="dag"><div class="scene" id="scene">
 <canvas id="terr" role="img" aria-label="Landskapet mellom Oslo og Nordmarka med skog, vann og hus. En rød sti går fra byen til hytta Skjennungsvolden."></canvas><canvas id="spor" aria-hidden="true"></canvas><div id="pinner" aria-hidden="true"></div>
 <div class="tåke" aria-hidden="true"></div></div>
@@ -146,7 +158,7 @@ form{grid-template-columns:1fr 1fr;padding:6px}.sp,.sp:nth-child(4),.sp:nth-chil
 <fieldset class="hel"><p class="dl">Hvor skal AI lete etter overnatting?</p><div class="chips" id="til"></div></fieldset>
 <label class="chk hel" for="dnt"><input type="checkbox" id="dnt">Vi har DNT-medlem i følget</label></div><button type="button" class="ferdig">Ferdig</button></fieldset>
 </form>
-<div class="linje"><button type="button" id="merknapp" aria-expanded="false" aria-controls="merpanel"></button><p id="msg" role="status"></p></div></div></div></header>
+<div class="linje"><button type="button" id="merknapp" aria-expanded="false" aria-controls="merpanel"></button><span class="dl" id="idel">Trenger dere en idé?</span><button type="button" class="ch ide" data-ide="0">Rolig helg for to</button><button type="button" class="ch ide" data-ide="1">Vennetur med badstue</button><button type="button" class="ch ide" data-ide="2">Skihelg uten bil</button><p id="msg" role="status"></p></div></div></div></header>
 
 <section id="treff"><div class="in"><div class="hode" id="hode" aria-live="polite"></div>
 <div class="flate"><div class="seks" id="fliser"></div><div class="oversikt" id="oversikt"><div class="kart" id="okart" role="group" aria-label="Kart med reiseveien til alle forslagene"></div><p class="st">Tallene på kartet hører til bildene. Rød linje er veien til forslaget du peker på.</p></div></div><div id="kilder"></div></div></section>
@@ -166,7 +178,8 @@ form{grid-template-columns:1fr 1fr;padding:6px}.sp,.sp:nth-child(4),.sp:nth-chil
 <details><summary>Hvordan regner dere ut reiseprisen?</summary><p>For bil regner vi korteste kjøretid tur og retur og deler på følget. Vi bruker <a href="https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/kjoretoy-og-drivstoff/energipris-per-100-km/" target="_blank" rel="noopener">Statens vegvesens tall</a> for juli til september 2026: 141 kr per 100 km for bensin og 20 kr for strøm ladet hjemme. Bom, ferge og parkering kommer i tillegg. Kollektivprisen er hentet fra nett eller må sjekkes hos Entur. For kollektivreiser i Oslo og Akershus bruker vi Ruters takster og soner. Togpriser er et anslag, fordi Vy endrer prisen etter dag og avgang. Lenken åpner reisen hos Vy.</p></details>
 <details><summary>Hvordan deler vi regningen?</summary><p>Hvert forslag har en deling der du skriver hvem som betalte hva. Siden regner ut beløpet hver skylder. Selve kravet sender du i Vipps, for siden har ingen kobling til Vipps og tar ikke imot penger.</p></details>
 <details><summary>Kan jeg stole på prisene og kartet?</summary><p>Hver pris er merket med om den er funnet på nett eller er et anslag. Kartet viser korteste kjøretid på hovedveier og tar ikke hensyn til stengte veier. AI kan ta feil, så sjekk hos tilbyderen før du bestiller.</p></details>
-<details><summary>Hva skjer med det jeg skriver?</summary><p>Ønskene i skjemaet sendes til AI-tjenesten Claude fra Anthropic for å lage forslagene. Vi lagrer dem ikke. Navn og beløp i Vipps-delingen blir værende i nettleseren din.</p></details>
+<details><summary>Hva blir lagret?</summary><p>Turer du lagrer med hjertet, ligger bare i nettleseren din. Når du deler en tur, ligger hele forslaget i selve lenken, også stedet dere reiser fra. Navn og beløp i Vipps-delingen blir ikke med.</p></details>
+<details><summary>Hva skjer med det jeg skriver?</summary><p>Ønskene i skjemaet sendes til AI-tjenesten Claude fra Anthropic for å lage forslagene. Svaret kan bli brukt på nytt i inntil seks timer hvis noen søker etter akkurat det samme. Vi teller også søk og klikk videre til andre nettsteder, uten informasjonskapsler og uten å lagre hvem det er. Navn og beløp i Vipps-delingen blir værende i nettleseren din.</p></details>
 <details><summary>Hvem har ansvar for turen?</summary><p>Du vurderer selv vær, føre og egen form. Sjekk varselet på yr.no før du går, og si fra til noen hvor du skal.</p></details>
 </div></div></div></section>
 <dialog id="tur" aria-label="Hele forslaget"><div class="th"><p id="turtall"></p><button type="button" class="ghost" id="forrige">Forrige</button><button type="button" class="ghost" id="nestetur">Neste</button><button type="button" id="turlukk">Lukk</button></div><div id="turinn"></div></dialog>
@@ -224,7 +237,7 @@ const LYS=[{hor:[.914,.922,.89],topp:[.74,.82,.85],glo:[.16,.1,.02],sol:[.62,.55
 // [scroll, andel av ruta, avstand, retning, helling, tid på døgnet]
 const K=[[0,.42,10,-.3,.31,.25],[.45,.4,7.4,-.42,.33,.9],[1,.85,4.8,.15,.34,2]],gli=t=>t*t*(3-2*t);
 const kam=p=>{let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],b=K[i+1],t=gli(Math.max(0,Math.min(1,(p-a[0])/(b[0]-a[0]))));return a.map((v,k)=>v+(b[k]-v)*t)};
-const topp_=()=>$(w<860?'merknapp':'f').getBoundingClientRect().bottom-sce.getBoundingClientRect().top+14;let w=0,h=0,dpr=1,nå=-1,ny_=true,pro=null,syn=true,går=false;
+const topp_=()=>document.querySelector('.linje').getBoundingClientRect().bottom-sce.getBoundingClientRect().top+14;let w=0,h=0,dpr=1,nå=-1,ny_=true,pro=null,syn=true,går=false;
 const mål_=()=>{dpr=Math.min(innerWidth<860||innerWidth>1700?1.6:2,devicePixelRatio||1);w=sce.clientWidth;h=sce.clientHeight;for(const c of[tc,sc]){c.width=w*dpr;c.height=h*dpr}ny_=true};
 const tegn=p=>{let [,u,d,a,f,tid]=kam(p);if(mørk())tid=3;const g=mid[Math.min(mid.length-1,Math.round(u*(mid.length-1)))],smal=w<860,cx=w*(smal?.5:.56),cy=h*(smal?.9:.87),Fo=Math.min(w*(smal?1.5:.75),h*1.5),ca=Math.cos(a),sa=Math.sin(a),cf=Math.cos(f),sn=Math.sin(f);
 pro=(x,y,z)=>{const dx=x-g[0],dy=y-g[1],dz=z-g[2],r=dx*ca-dy*sa,m=dx*sa+dy*ca,D=d+m*cf-dz*sn;return[cx+Fo*r/D,cy-Fo*(m*sn+dz*cf)/D,D]};
@@ -278,6 +291,9 @@ else if(b.dataset.dato!=null){egen=!b.dataset.dato;if(!egen)$('dato').value=b.da
 else if(b.dataset.pm){$('antall').value=Math.min(16,Math.max(2,(+$('antall').value||2)+ +b.dataset.pm));mal()}
 else if(b.classList.contains('ferdig'))til(0);
 else if(b.classList.contains('svar')){const i=SP.indexOf(b.parentNode)+1;say('');til(i===åpen?0:i)}});
+// ferdige ideer fyller ut valgene, og kunden trykker selv på søk
+const IDE=[['Kjærestepar',2,['Fottur','Stillhet'],'Ro og avstand til folk'],['Vennegjeng',6,['Badstue','Bading'],'Lav pris'],['Kjærestepar',2,['Ski'],'Lite avtrykk']];
+document.querySelectorAll('[data-ide]').forEach(b=>b.onclick=()=>{const [f,n,a,v]=IDE[b.dataset.ide];$('folge').value=f;$('antall').value=n;AKT.forEach((t,i)=>$('a'+i).checked=a.includes(t));$('viktig').value=v;if(b.dataset.ide==='2')$('reise').value='koll';åpen=0;jakt();mal();say('Valgene er fylt ut. Trykk «Finn helger», eller endre det dere vil.');if(modus==='e')vis()});
 $('merknapp').onclick=()=>til(åpen===6?0:6);
 document.addEventListener('pointerdown',e=>{if(åpen&&!e.target.closest('.panel,.svar,#merknapp,#lag')){åpen=0;mal()}});
 document.addEventListener('keydown',e=>{if(!åpen)return;if(e.key==='Escape')til(0);else if(e.key==='Enter'&&e.target.matches('.panel input:not([type=checkbox])')){e.preventDefault();e.target.dispatchEvent(new Event('change',{bubbles:true}));til(0)}});
@@ -409,7 +425,7 @@ const sumAv=t=>t.linjer.reduce((a,l)=>a+(l.pris||0),0);
 const bilde=(f,ekte)=>`<figure><img src="foto/${f}.jpg" alt="${esc(ekte&&FOTO[f][4]||'Naturfoto')}" loading="lazy"><figcaption>${ekte&&FOTO[f][4]?esc(FOTO[f][4]):'Illustrasjonsfoto'}, ${lnk(FOTO[f][3],FOTO[f][0].slice(0,30))}, ${esc(FOTO[f][1])}</figcaption></figure>`;
 
 // deling: hvem la ut, og hva hver skylder
-const DEL={e:['',''],s:Array(6).fill(''),m:[]},KORT={},RAD={},tall=x=>x===''||x==null?null:Math.max(0,+x||0);
+const DEL={e:['',''],s:Array(6).fill('')},KORT={},RAD={},tall=x=>x===''||x==null?null:Math.max(0,+x||0);
 const nm=(k,i,t)=>(DEL[k[0]][i]||'').trim()||(i?'Person '+(i+1):t?'meg':'Du');
 const og=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' og '+a[a.length-1];
 const delHtml=(t,N,k)=>{KORT[k]??={sum:{},av:{},ekstra:[],åpen:false};RAD[k]={tittel:t.tittel,rader:t.linjer.map((l,i)=>({id:'l'+i,navn:l.type,sum:l.pris==null?null:Math.round(l.pris*N),hopp:l.inkl||l.pris===0,selv:l.type==='Transport'&&!/bil fra/.test(l.navn)})).filter(l=>!l.hopp)};
@@ -444,20 +460,31 @@ let n=0;
 const card=(t,bud,pers,maks,nk)=>{const id='t'+n++,s=sumAv(t);
 return `<article class="trip"><div class="v">${bilde(t.foto,t.ekte)}${kartHtml(t.k,pers,maks)}</div><div class="h">${t.til?`<p class="fra"><b>${esc(t.til)}</b>${(t.tag||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}<h3>${esc(t.tittel)}</h3><p class="where">${esc(t.sted)}</p><p>${esc(t.hvorfor)}</p>
 ${prisHtml(t,pers)}${bud&&s>bud?`<p class="over">${kr(s-bud)} over budsjettet på ${kr(bud)}</p>`:''}
+<div class="hand"></div>
 <ul class="rows">${t.linjer.map(l=>`<li><span class="t">${esc(l.type)}</span><span><b>${esc(l.navn)}</b><span class="d">${esc(l.detalj)}</span><span class="st${l.ok?' ok':''}">${esc(l.st)}</span> ${lnk(l.url,'Åpne '+(l.k||'siden'))}${l.u2?' '+lnk(l.u2,'Prisliste'):''}</span><span class="p">${l.inkl?'Inkludert':l.pris==null?'Mangler pris':l.pris?kr(l.pris):'Gratis'}</span></li>`).join('')}</ul>
 ${t.spor?`<p class="spor"><b>Avtrykk:</b> ${esc(t.spor)}</p>`:''}${t.need?`<p class="need">${esc(t.need)}</p>`:''}
 <details><summary>Program</summary><ul>${t.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>
 <details><summary>Pakkeliste</summary><ul class="pack">${t.pakkeliste.map((p,i)=>`<li><label for="${id}p${i}"><input type="checkbox" id="${id}p${i}">${esc(p)}</label></li>`).join('')}</ul></details></div>${pers>1?delHtml(t,pers,nk):''}</article>`};
-const flis=(t,i)=>`<button type="button" class="flis" data-i="${i}" aria-haspopup="dialog"><img src="foto/${t.foto}.jpg" alt=""><span class="nr">${i+1}</span><span><strong>${esc(t.tittel)}</strong><em>${[t.til,t.k.r?`${Math.round(t.k.r.km+(t.k.stopp?km(t.k.stopp,t.k.mal):0))} km unna`:'',t.n?'for seks':''].filter(Boolean).map(esc).join(', ')}</em><u>${prisFlis(t)}</u></span></button>`;
+const HJ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.3A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 2.7c0 6.3-8.5 11.2-8.5 11.2z"/></svg>';
+const flis=(t,i,s)=>`<div class="kort"><button type="button" class="flis" data-i="${i}" aria-haspopup="dialog"><img src="foto/${t.foto}.jpg" alt=""><span class="nr">${i+1}</span><span><strong>${esc(t.tittel)}</strong><em>${[t.til,t.k.r?`${Math.round(t.k.r.km+(t.k.stopp?km(t.k.stopp,t.k.mal):0))} km unna`:'',t.n?'for seks':''].filter(Boolean).map(esc).join(', ')}</em><u>${prisFlis(t)}</u></span></button><button type="button" class="hjerte" data-h="${i}" aria-pressed="${erLagret(s)}" aria-label="Lagre ${esc(t.tittel)}">${HJ}</button></div>`;
 const prisFlis=t=>utenSeng(t)?'Pris hos tilbyderen':mgl(t)?`Fra <b>${kr(sumAv(t))}</b> per person`:`<b>${kr(sumAv(t))}</b> per person`;
 
 // treffene: seks små kort og et kart med veien til alle. Hele forslaget åpnes oppå siden
 const OSLO={navn:'Oslo',fylke:'Oslo',lat:59.9133,lon:10.739};let fraNå=OSLO,modus='e',LISTE=[],turNr=-1,medl=true;
-const eksListe=()=>{const måte=$('reise').value;return EKS.map((t,i)=>{const k=plasser(t,fraNå);k.koll=måte==='koll'&&!t.linjer.some(l=>l.bil);return{t:{...t,ekte:['8b534f','105963','66f4e5'].includes(t.foto),k,linjer:t.linjer.map(l=>{if(l.type==='Transport'){if(måte!=='koll'||l.bil)return billinje(k,måte==='el'?'el':'bensin',t.n||2);if(l.oslo&&(l.m===92||fraNå.fylke!=='Oslo')){const e=kollinje(k);return e?{...e,navn:e.ok&&fraNå.navn==='Oslo'?l.navn:e.navn}:(fraNå.fylke==='Oslo'?{...l,pris:l.m,ok:l.st===T}:enturlinje(k))}}return{...l,pris:medl?l.m:l.n,ok:l.st===T}})},a:[1500,t.n||2,0,(t.n?'s':'e')+i]}})};
-const vis=()=>{if(ctl)return;if(modus==='m'&&!sist)modus='e';const m=modus==='m',q=sist?.q;LISTE=m?mineListe():eksListe();
-$('hode').innerHTML=m?`<div><h2>${LISTE.length===1?'Én naturhelg':(['','','To','Tre','Fire','Fem','Seks'][LISTE.length]||LISTE.length)+' naturhelger'} fra ${esc(q.fra.navn)}</h2><p class="led">${esc([q.mot,dag(q.dato,{weekday:'long',day:'numeric',month:'long'}),q.netter===1?'1 natt':q.netter+' netter',q.antall===1?'1 person':q.antall+' personer',q.aktiviteter.join(', ').toLowerCase()].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase()))}. Sjekk pris og ledige plasser hos tilbyderen før dere bestiller.</p></div><div class="valg2"><button type="button" class="lk" data-hode="endre">Endre valgene</button><button type="button" class="lk" data-hode="e">Se eksempelturene</button></div>`
-:`<div><h2>Eksempler på naturhelger fra ${esc(fraNå.navn)}</h2><p class="led">Stedene finnes, og opplysningene er hentet 27. desember 2026. Trykk «Finn helger» for forslag til deres helg.</p></div><div class="valg2"><label class="chk" for="medl"><input type="checkbox" id="medl"${medl?' checked':''}>Medlemspris hos DNT</label>${sist?'<button type="button" class="lk" data-hode="m">Tilbake til forslagene</button>':''}</div>`;
-$('fliser').innerHTML=LISTE.map((x,i)=>flis(x.t,i)).join('');$('oversikt').hidden=false;
+const eksListe=()=>{const måte=$('reise').value;return EKS.map((t,i)=>{const k=plasser(t,fraNå);k.koll=måte==='koll'&&!t.linjer.some(l=>l.bil);return{t:{...t,ekte:['8b534f','105963','66f4e5'].includes(t.foto),k,linjer:t.linjer.map(l=>{if(l.type==='Transport'){if(måte!=='koll'||l.bil)return billinje(k,måte==='el'?'el':'bensin',t.n||2);if(l.oslo&&(l.m===92||fraNå.fylke!=='Oslo')){const e=kollinje(k);return e?{...e,navn:e.ok&&fraNå.navn==='Oslo'?l.navn:e.navn}:(fraNå.fylke==='Oslo'?{...l,pris:l.m,ok:l.st===T}:enturlinje(k))}}return{...l,pris:medl?l.m:l.n,ok:l.st===T}})},a:[1500,t.n||2,0,(t.n?'s':'e')+i],s:{id:'eks'+i,eks:i}}})};
+// lagrede turer ligger bare i nettleseren. s er det som må til for å bygge turen opp igjen
+let FAV=[],delt=null,sortering='';try{const x=JSON.parse(localStorage.getItem('suitenature')||'[]');if(Array.isArray(x))FAV=x.slice(0,40)}catch{}
+const erLagret=s=>FAV.some(f=>f.id===s.id),nyLagret=()=>{$('lagret').hidden=!FAV.length;$('lagret').textContent=`Lagret (${FAV.length})`};
+const lagre=s=>{FAV=erLagret(s)?FAV.filter(f=>f.id!==s.id):[...FAV,s];try{localStorage.setItem('suitenature',JSON.stringify(FAV))}catch{}nyLagret();if(modus==='f'){if(!FAV.length)modus=sist?'m':'e';if(!FAV.length&&tur.open)tur.close();vis()}};
+const byggTur=s=>{try{if(s.eks!=null)return eksListe()[s.eks]||null;const q=renQ(s.q),t=form(s.t);return q&&t?{...mineListe({forslag:[t],kilder:s.kilder||[],q,nr:s.id})[0],s}:null}catch{return null}};
+$('lagret').onclick=()=>{if(ctl)return;modus='f';if(tur.open)tur.close();vis();glid($('treff'))};
+const pris_=x=>utenSeng(x.t)?1e9:sumAv(x.t),lengde=x=>x.t.k.r?.km??1e9;
+const vis=()=>{if(ctl)return;if(modus==='m'&&!sist||modus==='f'&&!FAV.length||modus==='d'&&!delt)modus=sist?'m':'e';const m=modus==='m',f=modus==='f',q=sist?.q;LISTE=m?mineListe(sist):f?FAV.map(byggTur).filter(Boolean):modus==='d'?[byggTur(delt)].filter(Boolean):eksListe();
+if(sortering)LISTE=LISTE.map((x,i)=>[x,i]).sort(([a,i],[b,j])=>(sortering==='pris'?pris_(a)-pris_(b):lengde(a)-lengde(b))||i-j).map(x=>x[0]);nyLagret();
+const sort=LISTE.length>1?`<label class="sorter">Sorter<select id="sorter"><option value="">Anbefalt</option><option value="pris"${sortering==='pris'?' selected':''}>Lavest pris</option><option value="vei"${sortering==='vei'?' selected':''}>Kortest vei</option></select></label>`:'';
+$('hode').innerHTML=f||modus==='d'?`<div><h2>${f?'Turene dere har lagret':'Noen har delt en tur med deg'}</h2><p class="led">${f?'De ligger bare i denne nettleseren. Pris og ledige plasser kan ha endret seg.':'Innholdet kommer fra den som delte lenken. Sjekk pris og ledige plasser hos tilbyderen.'}</p></div><div class="valg2">${sort}<button type="button" class="lk" data-hode="${sist?'m':'e'}">${sist?'Tilbake til forslagene':'Se eksempelturene'}</button></div>`:m?`<div><h2>${LISTE.length===1?'Én naturhelg':(['','','To','Tre','Fire','Fem','Seks'][LISTE.length]||LISTE.length)+' naturhelger'} fra ${esc(q.fra.navn)}</h2><p class="led">${esc([q.mot,dag(q.dato,{weekday:'long',day:'numeric',month:'long'}),q.netter===1?'1 natt':q.netter+' netter',q.antall===1?'1 person':q.antall+' personer',q.aktiviteter.join(', ').toLowerCase()].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase()))}. Sjekk pris og ledige plasser hos tilbyderen før dere bestiller.</p></div><div class="valg2">${sort}<button type="button" class="lk" data-hode="endre">Endre valgene</button><button type="button" class="lk" data-hode="e">Se eksempelturene</button></div>`
+:`<div><h2>Eksempler på naturhelger fra ${esc(fraNå.navn)}</h2><p class="led">Stedene finnes, og opplysningene er hentet 27. desember 2026. Trykk «Finn helger» for forslag til deres helg.</p></div><div class="valg2">${sort}<label class="chk" for="medl"><input type="checkbox" id="medl"${medl?' checked':''}>Medlemspris hos DNT</label>${sist?'<button type="button" class="lk" data-hode="m">Tilbake til forslagene</button>':''}</div>`;
+$('fliser').innerHTML=LISTE.map((x,i)=>flis(x.t,i,x.s)).join('');$('oversikt').hidden=false;
 $('kilder').innerHTML=m?`${q.tilbydere.includes('Airbnb')||q.tilbydere.includes('Inatur')?`<p class="src">Vil du lete selv? ${[q.tilbydere.includes('Airbnb')&&lnk(airbnb(q),'Søk på Airbnb med dine datoer'),q.tilbydere.includes('Inatur')&&lnk('https://www.inatur.no/sok/hyttetilbud','Søk etter hytter på Inatur')].filter(Boolean).join(' eller ')}</p>`:''}${sist.kilder.length?`<details class="src"><summary>Sider AI brukte</summary><p>${sist.kilder.slice(0,20).map(k=>lnk(k.url,k.title||host(k.url))).filter(Boolean).join(', ')}</p></details>`:''}`:'';
 tegnOversikt();if(turNr>=0)visTur(Math.min(turNr,LISTE.length-1))};
 // oversiktskartet
@@ -471,12 +498,22 @@ const spre=()=>{const f=LISTE[0]&&OK.latLngToContainerPoint([LISTE[0].t.k.fra.la
 V.forEach((v,i)=>{const p=OK.containerPointToLatLng(P[i]);v.m.setLatLng(p);v.strek.setLatLngs(P[i].distanceTo(OK.latLngToContainerPoint(v.ll))>9?[v.ll,p]:[])})};
 const pek=i=>veier.forEach((v,j)=>{if(!v)return;const på=i===j;v.l.setStyle({color:på?'#d2321c':'#3f7355',weight:på?5:3,opacity:på||i<0?(på?1:.75):.35});if(på)v.l.bringToFront();v.m.getElement()?.firstChild.classList.toggle('på',på);v.m.setZIndexOffset(på?500:0)});
 for(const [a,b] of[['pointerover',1],['focusin',1],['pointerleave',0],['focusout',0]])$('fliser').addEventListener(a,e=>{const f=b&&e.target.closest('[data-i]');pek(f?+f.dataset.i:-1)});
-$('fliser').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)åpneTur(+b.dataset.i)});
+$('fliser').addEventListener('click',e=>{const h=e.target.closest('[data-h]'),b=e.target.closest('[data-i]');if(h){lagre(LISTE[h.dataset.h].s);if(modus!=='f')h.setAttribute('aria-pressed',erLagret(LISTE[h.dataset.h].s))}else if(b)åpneTur(+b.dataset.i)});
 $('hode').addEventListener('click',e=>{const h=e.target.dataset.hode;if(h==='endre'){glid($('dag'));til(1)}else if(h){modus=h;vis()}});
-$('hode').addEventListener('change',e=>{if(e.target.id==='medl'){medl=e.target.checked;vis();$('medl').focus()}});
+$('hode').addEventListener('change',e=>{if(e.target.id==='sorter'){sortering=e.target.value;vis();$('sorter').focus()}if(e.target.id==='medl'){medl=e.target.checked;vis();$('medl').focus()}});
 addEventListener('load',tegnOversikt);
 // hele forslaget
-const tur=$('tur'),visTur=i=>{turNr=i;const {t,a}=LISTE[i],s=$('turinn').scrollTop;$('turinn').innerHTML=card(t,...a);$('turinn').scrollTop=s;$('turtall').textContent=`${i+1} av ${LISTE.length}`;tegnAlle()};
+const tur=$('tur'),visTur=i=>{turNr=i;const {t,a,s:kilde}=LISTE[i],s=$('turinn').scrollTop;$('turinn').innerHTML=card(t,...a);$('turinn').querySelector('.hand').innerHTML=handHtml(kilde);$('turinn').scrollTop=s;$('turtall').textContent=LISTE.length>1?`${i+1} av ${LISTE.length}`:'';$('forrige').hidden=$('nestetur').hidden=LISTE.length<2;tegnAlle()};
+const handHtml=s=>`<button type="button" class="ghost" data-lagre aria-pressed="${erLagret(s)}">${HJ}${erLagret(s)?'Lagret':'Lagre'}</button><button type="button" class="ghost" data-delt>Del med følget</button><span class="st" role="status"></span>`;
+// deling: hele turen ligger i lenken, så ingenting lagres på en server
+const pakk=async o=>{const b=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const pakkUt=async x=>{if(x.length>12000)throw 0;const les=new Blob([Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),d=new TextDecoder();let t='';for(;;){const {done,value}=await les.read();if(done)break;t+=d.decode(value,{stream:true});if(t.length>60000){les.cancel();throw 0}}return JSON.parse(t)};
+const DELBAR=true;
+const delTur=async()=>{const {t,a,s}=LISTE[turNr],st=$('turinn').querySelector('.hand .st');let url='';if(DELBAR){const q=s.q&&{...s.q,onske:''};url=location.origin+'/#tur='+await pakk(s.eks!=null?{eks:s.eks}:{t:s.t,q})}
+const tekst=[t.tittel,t.sted,prisFlis(t).replace(/<[^>]+>/g,''),...(url?[]:t.linjer.filter(l=>/^https:/.test(l.url||'')).map(l=>`${l.type}: ${l.url}`))].join('\n');
+if(url&&navigator.share&&smal.matches){try{await navigator.share({title:t.tittel,text:tekst,url})}catch{}return}
+try{await navigator.clipboard.writeText(url?tekst+'\n'+url:tekst);st.textContent=url?'Lenken er kopiert. Lim den inn i gruppechatten.':'Turen er kopiert. Lim den inn i gruppechatten.'}catch{st.textContent='Kopieringen ble stoppet av nettleseren.'}};
+$('turinn').addEventListener('click',e=>{const h=e.target.closest('.hand button');if(!h)return;if('delt'in h.dataset)return delTur();const s=LISTE[turNr].s;lagre(s);if(!tur.open)return;const k=LISTE[turNr].s;$('turinn').querySelector('.hand').innerHTML=handHtml(k);$('turinn').querySelector('[data-lagre]').focus();const c=$('fliser').querySelector(`[data-h="${turNr}"]`);c?.setAttribute('aria-pressed',erLagret(k))});
 const åpneTur=i=>{if(!tur.open)tur.showModal();visTur(i);$('turinn').scrollTop=0};
 $('turlukk').onclick=()=>tur.close();tur.addEventListener('close',()=>{const i=turNr;turNr=-1;$('turinn').innerHTML='';tegnAlle();$('fliser').querySelector(`[data-i="${i}"]`)?.focus({preventScroll:true})});
 tur.addEventListener('click',e=>{if(e.target===tur)tur.close()});
@@ -487,23 +524,30 @@ $('fra').addEventListener('change',e=>nyFra(e.target.value));$('reise').addEvent
 const klar=Promise.all([fetch('kart/steder.json').then(r=>r.json()),fetch('kart/vei.json').then(r=>r.json()),fetch('kart/kollektiv.json').then(r=>r.json()).catch(()=>null)]).then(([s,v,ko])=>{ST=s;KOL=ko;NET=bygg(v);$('steder').innerHTML=s.s.filter(r=>r[2]<3).map(r=>`<option value="${esc(r[0]+(s.f[r[1]]&&s.f[r[1]]!==r[0]?', '+s.f[r[1]]:''))}">`).join('');nyFra($('fra').value);vis()}).catch(()=>{});
 
 // AI-forslag
-// serveren svarer med linjer av JSON: {"venter":true} mens AI jobber, og til slutt svaret eller en feilkode
-const hent=async(q,signal)=>{const r=await fetch('api/forslag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...q,fra:{navn:q.fra.navn,fylke:q.fra.fylke}}),signal});if(!r.body)throw{code:'feil'};
-const l=r.body.pipeThrough(new TextDecoderStream()).getReader();let b='';for(;;){const {done,value}=await l.read();if(value)b+=value;const d=b.split('\n');b=done?'':d.pop();for(const x of d){if(!x.trim())continue;const o=JSON.parse(x);if(o.feil)throw{code:o.feil};if(o.text!=null)return o}if(done)throw{code:'feil'}}};
+// serveren svarer med linjer av JSON: {"venter":true} mens AI jobber, {"bit":"..."} etter hvert som svaret skrives, og til slutt svaret eller en feilkode
+const spør=async(q,signal,delvis)=>{const r=await fetch('api/forslag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...q,fra:{navn:q.fra.navn,fylke:q.fra.fylke}}),signal});if(!r.body)throw{code:'feil'};
+const l=r.body.pipeThrough(new TextDecoderStream()).getReader();let b='',alt='';for(;;){const {done,value}=await l.read();if(value)b+=value;const d=b.split('\n');b=done?'':d.pop();for(const x of d){if(!x.trim())continue;const o=JSON.parse(x);if(o.feil)throw{code:o.feil};if(o.nyRunde)alt='';if(o.bit)delvis(alt+=o.bit);if(o.text!=null)return o}if(done)throw{code:'feil'}}};
+// teller hvilke nettsteder folk går videre til, uten å lagre hvem
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[target=_blank]');if(a)navigator.sendBeacon?.('api/klikk',new Blob([JSON.stringify({vert:new URL(a.href).hostname})],{type:'application/json'}))});
+
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return''}},norm=u=>{try{const x=new URL(u);return x.hostname.replace(/^www\./,'')+x.pathname.replace(/\/+$/,'')}catch{return''}};
 const BIB={skog:{sommer:'129fa8',høst:'fbc6a9',vinter:'04f6b0'},vann:{sommer:'10632b',høst:'a208c2',vinter:'d1b378'},fjell:{sommer:'795ab2',høst:'110281',vinter:'a616b9'},kyst:{sommer:'4e12ba',høst:'240461',vinter:'99e48e'}},EKSTRA={sommer:['8724d5','183d14','66f4e5','0a3803'],høst:['66f4e5','0a3803','a208c2','110281'],vinter:['04f6b0','d1b378','a616b9','66f4e5']};
 const airbnb=q=>{const d=new Date(q.dato+'T12:00');d.setDate(d.getDate()+q.netter);return`https://www.airbnb.no/s/${encodeURIComponent((q.mot||q.fra.navn)+', Norge')}/homes?checkin=${q.dato}&checkout=${iso(d)}&adults=${/^Fam/.test(q.folge)?2:q.antall}${/^Fam/.test(q.folge)&&q.antall>2?'&children='+(q.antall-2):''}`};
-const mineListe=()=>{const {forslag,kilder,q}=sist,set=new Set(kilder.map(k=>norm(k.url))),aar=/-(12|01|02|03)-/.test(q.dato)?'vinter':/-(09|10|11)-/.test(q.dato)?'høst':'sommer',brukt=new Set(),N=q.antall||=2;
-const F=forslag.map(t=>{const foto=[BIB[t.land][aar],...EKSTRA[aar],...Object.values(BIB).map(x=>x[aar]),'aee0bf','66f4e5'].find(f=>!brukt.has(f))||BIB[t.land][aar];brukt.add(foto);const k=plasser({...t,kart:{...(t.kart||{}),mot:q.mot}},q.fra);k.koll=q.reise==='koll';k.dato=q.dato;
+// følget får egne navnefelt etter størrelse, så delingen blir riktig for hver tur
+const mineListe=({forslag,kilder,q,nr})=>{const nMed=Math.max(2,/^Fam/.test(q.folge)?2:q.antall||2),L='ABCDEFGHIJKLMNOP'[nMed-1];DEL[L]??=Array(nMed).fill('');const set=new Set(kilder.map(k=>norm(k.url))),aar=/-(12|01|02|03)-/.test(q.dato)?'vinter':/-(09|10|11)-/.test(q.dato)?'høst':'sommer',brukt=new Set(),N=q.antall||=2;
+const F=forslag.map(t=>{const foto=FOTO[t.foto]?t.foto:[BIB[t.land][aar],...EKSTRA[aar],...Object.values(BIB).map(x=>x[aar]),'aee0bf','66f4e5'].find(f=>!brukt.has(f))||BIB[t.land][aar];brukt.add(foto);const k=plasser({...t,kart:{...(t.kart||{}),mot:q.mot}},q.fra);k.koll=q.reise==='koll';k.dato=q.dato;
 return{...t,foto,k,linjer:['Overnatting','Tur','Mat','Transport'].flatMap(x=>{const a=t.linjer.filter(l=>l.type===x);return a.length?a:x==='Tur'?[]:[{type:x,navn:x+' er ikke funnet',detalj:'',pris:null,url:''}]}).map(l=>{if(l.type==='Transport'&&q.reise!=='koll')return billinje(k,q.reise,N);if(l.type==='Transport'){const e=kollinje(k),funnet=l.pris>0&&l.funnet===true&&l.url&&set.has(norm(l.url));if(e&&(e.ok||!funnet&&(e.rest<=10||!(l.pris>0))))return{...e,navn:e.ok&&l.navn||e.navn}}const f=l.url&&set.has(norm(l.url)),fast=/^(Overnatting|Transport)$/.test(l.type),inkl=l.inkludert===true&&!fast,gratis=l.type==='Tur'||/gratis/i.test((l.detalj||'')+(l.navn||'')),p=typeof l.pris==='number'&&isFinite(l.pris)&&(l.pris>0||l.pris===0&&(gratis||inkl))?l.pris:null;return{...l,pris:p,inkl,k:host(l.url),ok:f&&l.funnet===true,st:p==null?(/(^|\.)airbnb\./.test(host(l.url))?'Pris vises hos Airbnb':'Pris ikke funnet'):l.funnet===true?(f?'Pris funnet på nett':'Kilden er ikke kontrollert'):'Anslag'}})}});
-return F.map((t,i)=>({t,a:[q.budsjett,N,q.mot?0:q.maks,'m'+i]}))};
+return F.map((t,i)=>{const id=nr+(forslag.length>1||!/-/.test(nr)?'-'+i:'');return{t,a:[q.budsjett,N,q.mot?0:q.maks,L+id],s:{id,t:{...forslag[i],foto:t.foto},q,kilder:kilder.filter(k=>forslag[i].linjer.some(l=>norm(l.url)===norm(k.url)))}}})};
 vis();
 
 const pkt=k=>{const p=o=>o&&(typeof o==='object')?{navn:String(o.navn||'').slice(0,40)||'Målet',lat:typeof o.lat==='number'?o.lat:NaN,lon:typeof o.lon==='number'?o.lon:NaN}:null;k=k&&typeof k==='object'?k:{};return{stopp:p(k.stopp),mal:p(k.mal),tettsted:String(k.tettsted||''),ai:true}};
 // er svaret kuttet på slutten, brukes de forslagene som er hele
-const tolk=t=>{const a=t.slice(t.indexOf('{'));try{return JSON.parse(a.slice(0,a.lastIndexOf('}')+1))}catch{}const ut=[];let d=0,st=-1,str=false;for(let i=a.indexOf('[')+1;i>0&&i<a.length;i++){const c=a[i];if(str){if(c==='\\')i++;else if(c==='"')str=false}else if(c==='"')str=true;else if(c==='{'){if(!d++)st=i}else if(c==='}'){if(!--d)ut.push(JSON.parse(a.slice(st,i+1)))}else if(c===']'&&!d)break}return{forslag:ut}};
-const les=t=>{const o=tolk(t),arr=x=>Array.isArray(x)?x.filter(v=>typeof v==='string'):[];
-const f=(Array.isArray(o.forslag)?o.forslag:[]).filter(t=>t&&Array.isArray(t.linjer)&&t.linjer.length).slice(0,6).map(t=>({...t,til:t.tilbyder,tag:arr(t.aktiviteter).slice(0,4),land:BIB[t.landskap]?t.landskap:'skog',kart:pkt(t.kart),linjer:t.linjer.filter(l=>l&&typeof l==='object'),plan:arr(t.plan),pakkeliste:arr(t.pakkeliste)}));if(!f.length)throw 0;return f};
+const tolk=t=>{const a=t.slice(Math.max(0,t.indexOf('{')));try{return JSON.parse(a.slice(0,a.lastIndexOf('}')+1))}catch{}const ut=[];let d=0,st=-1,str=false;for(let i=a.indexOf('[')+1;i>0&&i<a.length;i++){const c=a[i];if(str){if(c==='\\')i++;else if(c==='"')str=false}else if(c==='"')str=true;else if(c==='{'){if(!d++)st=i}else if(c==='}'){if(!--d)ut.push(JSON.parse(a.slice(st,i+1)))}else if(c===']'&&!d)break}return{forslag:ut}};
+const arr=x=>Array.isArray(x)?x.filter(v=>typeof v==='string'):[],form=t=>t&&typeof t==='object'&&Array.isArray(t.linjer)&&t.linjer.length?{...t,til:t.tilbyder,tag:arr(t.aktiviteter).slice(0,4),land:BIB[t.landskap]?t.landskap:'skog',kart:pkt(t.kart),linjer:t.linjer.filter(l=>l&&typeof l==='object'),plan:arr(t.plan),pakkeliste:arr(t.pakkeliste)}:null;
+// ønskene i en delt eller lagret tur kontrolleres på nytt
+const renQ=q=>{if(!q||!okP(q.fra)||!/^20\d\d-\d\d-\d\d$/.test(q.dato))return null;const tall=(v,a,b,s)=>Number.isInteger(v)&&v>=a&&v<=b?v:s,str=(v,n)=>String(v??'').slice(0,n);return{fra:{navn:str(q.fra.navn,60),fylke:str(q.fra.fylke,40),lat:q.fra.lat,lon:q.fra.lon},mot:str(q.mot,60),maks:tall(q.maks,1,5,5),dato:q.dato,netter:tall(q.netter,1,3,2),budsjett:tall(q.budsjett,200,20000,1500),folge:str(q.folge,40),antall:tall(q.antall,1,16,2),reise:['koll','bensin','el'].includes(q.reise)?q.reise:'koll',aktiviteter:arr(q.aktiviteter).filter(x=>AKT.includes(x)),tilbydere:arr(q.tilbydere).filter(x=>TIL.includes(x))}};
+const les=t=>{const o=tolk(t);
+const f=(Array.isArray(o.forslag)?o.forslag:[]).map(form).filter(Boolean).slice(0,6);if(!f.length)throw 0;return f};
 document.addEventListener('click',e=>{if(e.target.id==='stopp')ctl?.abort()});
 $('f').addEventListener('submit',async e=>{e.preventDefault();if(ctl)return;for(const i of[2,3,4]){const x=feilI(i);if(x){til(i);say(x);return}}await klar;const fra=nyFra($('fra').value);if(!fra){til(5);return}
 if(!$('budsjett').checkValidity()){til(6);$('budsjett').focus();say('Budsjettet må være mellom 200 og 20 000 kr.');return}
@@ -513,16 +557,19 @@ ctl=new AbortController();const c=ctl;$('lag').disabled=true;say('');åpen=0;mal
 $('hode').innerHTML=`<div><h2>Leter etter naturhelger fra ${esc(fra.navn)}</h2><p class="led" id="ur"></p></div><button type="button" class="ghost" id="stopp">Avbryt</button>`;$('fliser').innerHTML='<div class="flis vent"></div>'.repeat(6);$('oversikt').hidden=true;$('kilder').innerHTML='';glid($('treff'));
 const start=Date.now(),tick=()=>{$('ur')&&($('ur').textContent=`AI søker etter ${q.aktiviteter.join(', ').toLowerCase()} og overnatting. ${Math.round((Date.now()-start)/1000)} sekunder brukt.`)};tick();const iv=setInterval(tick,1000);
 let ut='';
-try{const r=await hent(q,c.signal);
-DEL.m=Array(Math.max(2,/^Fam/.test(q.folge)?2:q.antall)).fill('');for(const c in KORT)if(c[0]==='m')delete KORT[c];
-sist={forslag:les(r.text),kilder:(r.sources||[]).filter(s=>/^https:\/\//.test(s.url)),q};modus='m';ctl=null;vis();glid($('treff'))}
+const nr='s'+start;let vist=0,sett=0;const delvis=x=>{const nå=Date.now();if(ctl!==c||nå-sett<400)return;sett=nå;let f;try{f=les(x)}catch{return}if(f.length<=vist)return;vist=f.length;LISTE=mineListe({forslag:f,kilder:[],q,nr});$('fliser').innerHTML=LISTE.map((y,i)=>flis(y.t,i,y.s)).join('')+'<div class="flis vent"></div>'.repeat(6-vist)};
+try{const r=await spør(q,c.signal,delvis);
+sist={forslag:les(r.text),kilder:(r.sources||[]).filter(s=>/^https:\/\//.test(s.url)),q,nr};modus='m';ctl=null;const h_=vist>0;vis();if(!h_)glid($('treff'))}
 catch(x){ut=c.signal.aborted?'Søket er avbrutt. Endre ønskene og prøv igjen når du vil.':({mangler:'AI-søket er ikke åpnet ennå. Se eksemplene under imens.',dagsgrense:'Dagens AI-søk er brukt opp. Prøv igjen i morgen, eller se eksemplene under.',for_mange:'Du har søkt mange ganger på kort tid. Vent en time og prøv igjen.',opptatt:'Mange søker akkurat nå. Vent et minutt og prøv igjen.'})[x?.code]||'Svaret kunne ikke brukes. Prøv igjen, gjerne med lengre reisetid eller høyere budsjett.';
 ctl=null;vis();say(ut);glid($('dag'))}
 finally{clearInterval(iv);ctl=null;$('lag').disabled=false}});
 
 // ta vare på skjema og forslag når siden oppdateres
 const FE=['fra','mot','maks','dato','netter','budsjett','folge','antall','reise','viktig','jprove','onske','dnt',...AKT.map((_,i)=>'a'+i),...TIL.map((_,i)=>'u'+i)],hot=window.claude?.hot,ty=/checkbox/;
-hot?.snapshot?.(()=>({v3:Object.fromEntries(FE.map(i=>[i,ty.test($(i).type)?$(i).checked:$(i).value])),sist,DEL,KORT,modus,medl}));
-const boot=d=>{if(d?.v3){FE.forEach(i=>{const x=d.v3[i];if(x==null)return;ty.test($(i).type)?$(i).checked=x:$(i).value=x});if(!$('folge').value)$('folge').selectedIndex=0;sist=d.sist||null;modus=d.modus||(sist?'m':'e');medl=d.medl??true;if(d.DEL)Object.assign(DEL,d.DEL);if(sist&&DEL.m.length<2)DEL.m=['',''];Object.assign(KORT,d.KORT||{});if(ST){nyFra($('fra').value);vis()}}jakt();mal()};
+hot?.snapshot?.(()=>({v3:Object.fromEntries(FE.map(i=>[i,ty.test($(i).type)?$(i).checked:$(i).value])),sist,DEL,KORT,modus,medl,FAV,sortering}));
+const boot=d=>{if(d?.v3){FE.forEach(i=>{const x=d.v3[i];if(x==null)return;ty.test($(i).type)?$(i).checked=x:$(i).value=x});if(!$('folge').value)$('folge').selectedIndex=0;sist=d.sist||null;modus=d.modus||(sist?'m':'e');medl=d.medl??true;sortering=d.sortering||'';if(d.DEL)Object.assign(DEL,d.DEL);if(sist)sist.nr||='s0';if(Array.isArray(d.FAV)&&!FAV.length)FAV=d.FAV;Object.assign(KORT,d.KORT||{});if(ST){nyFra($('fra').value);vis()}}jakt();mal()};
 hot?.ready?hot.ready(boot):boot(hot?.data);
+// en tur noen har delt, åpnes rett fra lenken
+const fraLenke=async()=>{const x=location.hash.match(/^#tur=([\w-]+)$/)?.[1];if(!x)return;try{const o=await pakkUt(x);await klar;delt={id:'d'+x.slice(-20),...(Number.isInteger(o.eks)?{eks:o.eks,id:'eks'+o.eks}:{t:o.t,q:o.q})};modus='d';vis();if(modus==='d'&&LISTE.length)åpneTur(0);else throw 0}catch{await klar;delt=null;modus='e';vis();say('Lenken til turen virker ikke. Be om en ny, eller lag deres egen helg her.')}};
+addEventListener('hashchange',fraLenke);fraLenke();
 }</script></body></html>

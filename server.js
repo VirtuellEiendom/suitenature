@@ -18,6 +18,21 @@ const iDag = () => {
   if (dag.dato !== d) Object.assign(dag, { dato: d, dollar: 0 });
   return dag;
 };
+// Like søk får samme svar i seks timer. Det sparer både ventetid og penger.
+const HUSK_MS = 6 * 36e5;
+const husket = new Map();
+const hent = (nokkel) => {
+  const h = husket.get(nokkel);
+  if (h && h.tid > Date.now() - HUSK_MS) return h.svar;
+  husket.delete(nokkel);
+  return null;
+};
+const husk = (nokkel, svar) => {
+  if (husket.size >= 200) husket.delete(husket.keys().next().value);
+  husket.set(nokkel, { tid: Date.now(), svar });
+};
+const brukbart = (svar) => /"linjer"/.test(svar.text);
+
 let samtidig = 0;
 const besok = new Map();
 const forMange = (ip) => {
@@ -48,6 +63,12 @@ app.post('/api/forslag', express.json({ limit: '10kb' }), async (req, res) => {
   const nei = (status, feil) => res.status(status).type('application/x-ndjson').send(JSON.stringify({ feil }) + '\n');
   const q = lesOnsker(req.body);
   if (!q) return nei(400, 'ugyldig');
+  const nokkel = iDag().dato + JSON.stringify(q);
+  const kjent = hent(nokkel);
+  if (kjent) {
+    console.log('AI-søk: brukte et lagret svar');
+    return res.type('application/x-ndjson').set('Cache-Control', 'no-store').send(JSON.stringify(kjent) + '\n');
+  }
   if (!har.nokkel()) return nei(503, 'mangler');
   if (samtidig >= MAKS_SAMTIDIG) return nei(503, 'opptatt');
   if (iDag().dollar + (samtidig + 1) * RESERVE > MAKS_DOLLAR_PER_DAG) return nei(429, 'dagsgrense');
@@ -63,7 +84,14 @@ app.post('/api/forslag', express.json({ limit: '10kb' }), async (req, res) => {
   linje({ venter: true });
   const puls = setInterval(() => linje({ venter: true }), 10000);
   try {
-    linje(await lagForslag(q, { signal: stopp.signal, brukt: (d) => { kr += d; iDag().dollar += d; } }));
+    const svar = await lagForslag(q, {
+      signal: stopp.signal,
+      brukt: (d) => { kr += d; iDag().dollar += d; },
+      bit: (bit) => linje({ bit }),
+      nyRunde: () => linje({ nyRunde: true }),
+    });
+    if (brukbart(svar)) husk(nokkel, svar);
+    linje(svar);
   } catch (e) {
     // Avbrutte og mislykkede søk kan også ha kostet noe, så reserven føres på dagen.
     if (!kr) { kr = RESERVE; iDag().dollar += RESERVE; }
@@ -75,6 +103,20 @@ app.post('/api/forslag', express.json({ limit: '10kb' }), async (req, res) => {
     console.log(`AI-søk: ${Math.round((Date.now() - start) / 1000)} s, ca. $${kr.toFixed(2)}, i dag ca. $${iDag().dollar.toFixed(2)}`);
     res.end();
   }
+});
+
+// Teller klikk videre til andre nettsteder. Bare nettstedet og antallet blir skrevet i loggen.
+const klikk = { dato: '', antall: new Map(), sum: 0 };
+app.post('/api/klikk', express.json({ limit: '1kb' }), (req, res) => {
+  const vert = String(req.body?.vert || '').toLowerCase().replace(/^www\./, '');
+  const { dato } = iDag();
+  if (klikk.dato !== dato) Object.assign(klikk, { dato, antall: new Map(), sum: 0 });
+  if (/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(vert) && vert.length < 80 && klikk.sum < 5000 && (klikk.antall.has(vert) || klikk.antall.size < 300)) {
+    klikk.sum++;
+    klikk.antall.set(vert, (klikk.antall.get(vert) || 0) + 1);
+    console.log(`Klikk videre: ${vert}, nr. ${klikk.antall.get(vert)} i dag`);
+  }
+  res.status(204).end();
 });
 
 app.use(compression());

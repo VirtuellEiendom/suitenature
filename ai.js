@@ -28,7 +28,7 @@ const kilderFra = (innhold) => {
 };
 
 let klient;
-export async function lagForslag(q, { signal, brukt }) {
+export async function lagForslag(q, { signal, brukt, bit = () => {}, nyRunde = () => {} }) {
   klient ??= new Anthropic({ maxRetries: 1 });
   const messages = [{ role: 'user', content: prompt(q) }];
   const alt = [];
@@ -48,6 +48,8 @@ export async function lagForslag(q, { signal, brukt }) {
       },
       { signal },
     );
+    nyRunde();
+    strom.on('text', bit);
     const svar = await strom.finalMessage();
     brukt(kostnad(svar.usage));
     alt.push(...svar.content);
